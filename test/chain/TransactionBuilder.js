@@ -6,7 +6,7 @@ describe("TransactionBuilder", () => {
     // Connect once for all tests
     before(function() {
         return new Promise(function(resolve, reject) {
-            Apis.instance("wss://eu.nodes.bitshares.ws", true)
+            Apis.instance("wss://api.bts.mobi/ws", true)
                 .init_promise.then(resolve)
                 .catch(reject);
         });

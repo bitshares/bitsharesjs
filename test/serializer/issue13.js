@@ -68,7 +68,7 @@ describe("issue13", function() {
             signatures: []
         };
         return Apis.instance(
-            "wss://eu.nodes.bitshares.ws",
+            "wss://api.bts.mobi/ws",
             true
         ).init_promise.then(() => {
             var b = ops.transaction.toBuffer(a);

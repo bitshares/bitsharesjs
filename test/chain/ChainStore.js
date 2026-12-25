@@ -9,7 +9,7 @@ describe("ChainStore", () => {
     // Connect once for all tests
     before(function() {
         return Apis.instance(
-            "wss://eu.nodes.bitshares.ws",
+            "wss://api.bts.mobi/ws",
             true
         ).init_promise.then(function(result) {
             coreAsset = result[0].network.core_asset;
