@@ -1,5 +1,6 @@
 import {ops} from "../../lib/";
 import {Apis} from "bitsharesjs-ws";
+import connectApi from "../connect_api";
 
 import assert from "assert";
 var trans1 = {
@@ -107,10 +108,8 @@ function equalTrans(trans) {
 describe("call_order_update serialization", function() {
     describe("same as backend", function() {
         before(function() {
-            return Apis.instance(
-                "wss://eu.nodes.bitshares.ws",
-                true
-            ).init_promise;
+            this.timeout(20000);
+            return connectApi();
         });
 
         after(function() {

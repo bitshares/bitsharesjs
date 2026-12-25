@@ -1,13 +1,15 @@
 import assert from "assert";
 import {Apis} from "bitsharesjs-ws";
 import {TransactionBuilder, ops, hash} from "../../lib";
+import connectApi from "../connect_api";
 
 describe("TransactionBuilder", () => {
     // Connect once for all tests
     before(function() {
+        this.timeout(20000);
         return new Promise(function(resolve, reject) {
-            Apis.instance("wss://eu.nodes.bitshares.ws", true)
-                .init_promise.then(resolve)
+            connectApi()
+                .then(resolve)
                 .catch(reject);
         });
     });

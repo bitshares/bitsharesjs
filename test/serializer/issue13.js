@@ -9,6 +9,7 @@ import {
 // import { Apis } from 'bitsharesjs-ws';
 import {Apis, ChainConfig} from "bitsharesjs-ws";
 import assert from "assert";
+import connectApi from "../connect_api";
 
 describe("issue13", function() {
     after(function() {
@@ -18,6 +19,7 @@ describe("issue13", function() {
     });
 
     it("should fixed", function() {
+        this.timeout(20000);
         var a = {
             ref_block_num: 50063,
             ref_block_prefix: 1540806710,
@@ -67,10 +69,7 @@ describe("issue13", function() {
             extensions: [],
             signatures: []
         };
-        return Apis.instance(
-            "wss://eu.nodes.bitshares.ws",
-            true
-        ).init_promise.then(() => {
+        return connectApi().then(() => {
             var b = ops.transaction.toBuffer(a);
             // get from backend. remove signatures. see https://github.com/bitshares/bitsharesjs/issues/13#issuecomment-348684435
             var c =

@@ -1,6 +1,7 @@
 import assert, { doesNotMatch } from "assert";
 import {Apis, ChainConfig} from "bitsharesjs-ws";
 import {ChainStore} from "../../lib";
+import connectApi from "../connect_api";
 // var objs = require("./testObjects.json");
 
 var coreAsset;
@@ -8,10 +9,8 @@ var coreAsset;
 describe("ChainStore", () => {
     // Connect once for all tests
     before(function() {
-        return Apis.instance(
-            "wss://eu.nodes.bitshares.ws",
-            true
-        ).init_promise.then(function(result) {
+        this.timeout(20000);
+        return connectApi().then(function(result) {
             coreAsset = result[0].network.core_asset;
             return ChainStore.init();
         });

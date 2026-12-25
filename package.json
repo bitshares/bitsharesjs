@@ -7,11 +7,11 @@
         "crypto": false
     },
     "scripts": {
-        "test": "cross-env BABEL_ENV=test mocha --require @babel/register --recursive",
-        "test:chain": "cross-env BABEL_ENV=test mocha --require @babel/register ./test/chain --recursive --watch",
-        "test:trxbuilder": "cross-env BABEL_ENV=test mocha --require @babel/register ./test/chain/TransactionBuilder.js --watch",
-        "test:ecc": "cross-env BABEL_ENV=test mocha --require @babel/register ./test/ecc --recursive --watch",
-        "test:serializer": "cross-env BABEL_ENV=test mocha --require @babel/register ./test/serializer --recursive",
+        "test": "node tools/run-mocha.js --recursive",
+        "test:chain": "node tools/run-mocha.js ./test/chain --recursive --watch",
+        "test:trxbuilder": "node tools/run-mocha.js ./test/chain/TransactionBuilder.js --watch",
+        "test:ecc": "node tools/run-mocha.js ./test/ecc --recursive --watch",
+        "test:serializer": "node tools/run-mocha.js ./test/serializer --recursive",
         "test:watch": "yarn test -- --watch",
         "clean": "rimraf dist es && rimraf build/*",
         "prebuild": "yarn run clean",
