@@ -42,6 +42,11 @@ const child = spawn(
     }
 );
 
+child.on("error", error => {
+    console.error(error);
+    process.exit(1);
+});
+
 child.on("exit", code => {
     process.exit(code == null ? 1 : code);
 });

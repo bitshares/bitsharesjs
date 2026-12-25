@@ -21,6 +21,10 @@ describe("core 7.1 protocol serializers", function() {
     it("exposes Core 7.1 object types and flags", function() {
         assert.equal(ChainTypes.object_type.custom_authority, 17);
         assert.equal(ChainTypes.object_type.custom_active_authorities, 17);
+        assert.equal(
+            Object.keys(ChainTypes.object_type)[17],
+            "custom_active_authorities"
+        );
         assert.equal(ChainTypes.object_type.credit_deal, 22);
         assert.equal(ChainTypes.impl_object_type.credit_deal_summary, 18);
         assert.equal(ChainTypes.operations.limit_order_update, 77);
@@ -666,5 +670,51 @@ describe("serializer bug fixes", function() {
         }, /whole number required/);
         assert.equal(SerializerValidation.to_long(13).toString(), "13");
         assert.equal(SerializerValidation.to_long("13").toString(), "13");
+        assert.equal(SerializerValidation.to_long(0).toString(), "0");
+    });
+
+    it("keeps legacy empty extension arrays serializable", function() {
+        let legacy = {
+            fee,
+            account: "1.2.9",
+            extensions: []
+        };
+        let modern = {
+            fee,
+            account: "1.2.9"
+        };
+        assert.equal(
+            ops.account_update.toHex(ops.account_update.fromObject(legacy)),
+            ops.account_update.toHex(ops.account_update.fromObject(modern))
+        );
+    });
+
+    it("serializes UTF-8 account names with the Core byte length", function() {
+        let authority = {
+            weight_threshold: 1,
+            account_auths: [],
+            key_auths: [["BTS1111111111111111111111111111111114T1Anm", 1]],
+            address_auths: []
+        };
+        let op = {
+            fee,
+            registrar: "1.2.1",
+            referrer: "1.2.1",
+            referrer_percent: 0,
+            name: "测试账户",
+            owner: authority,
+            active: authority,
+            options: {
+                memo_key: "BTS1111111111111111111111111111111114T1Anm",
+                voting_account: "1.2.5",
+                num_witness: 0,
+                num_committee: 0,
+                votes: [],
+                extensions: []
+            },
+            extensions: []
+        };
+        let result = roundTrip(ops.account_create, op);
+        assert.equal(result.object.name, "测试账户");
     });
 });
